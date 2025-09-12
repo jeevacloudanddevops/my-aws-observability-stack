@@ -1,0 +1,14 @@
+- hosts: eks_nodes
+  become: yes
+  tasks:
+    - name: Update apt packages
+      apt:
+        update_cache: yes
+
+    - name: Install Docker and Python3
+      apt:
+        name:
+          - docker.io
+          - python3
+        state: present
+

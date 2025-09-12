@@ -1,0 +1,9 @@
+- hosts: eks_nodes
+  become: yes
+  tasks:
+    - name: Ensure Docker service is running
+      service:
+        name: docker
+        state: started
+        enabled: true
+
